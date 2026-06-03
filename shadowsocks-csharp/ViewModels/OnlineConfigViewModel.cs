@@ -13,6 +13,7 @@ using System.Linq;
 using System.Reactive;
 using System.Reactive.Linq;
 using System.Text;
+using System.Threading;
 using System.Windows;
 
 namespace Shadowsocks.ViewModels
@@ -48,7 +49,7 @@ namespace Shadowsocks.ViewModels
 
             Update = ReactiveCommand.CreateFromTask(() => _controller.UpdateOnlineConfig(SelectedSource), canUpdateCopyRemove);
             UpdateAll = ReactiveCommand.CreateFromTask(_controller.UpdateAllOnlineConfig, canUpdateAll);
-            CopyLink = ReactiveCommand.Create(() => Clipboard.SetText(SelectedSource), canUpdateCopyRemove);
+            CopyLink = ReactiveCommand.Create(() => SetClipboardTextSafe(SelectedSource, canUpdateCopyRemove), canUpdateCopyRemove);
             Remove = ReactiveCommand.Create(() =>
             {
                 bool result;
@@ -105,6 +106,33 @@ namespace Shadowsocks.ViewModels
 
         [Reactive]
         public ObservableCollection<string> Sources { get; private set; }
+
+        /// <summary>
+        /// Safe clipboard text setter with retry to prevent crash when clipboard is locked.
+        /// </summary>
+        private static void SetClipboardTextSafe(string text, IObservable<bool>? canExecute = null)
+        {
+            const int maxRetries = 5;
+            const int retryDelayMs = 50;
+            const uint clipbrdECantOpen = 0x800401D0;
+
+            for (int i = 0; i < maxRetries; i++)
+            {
+                try
+                {
+                    Clipboard.SetText(text);
+                    return;
+                }
+                catch (COMException ex) when ((uint)ex.ErrorCode == clipbrdECantOpen)
+                {
+                    if (i == maxRetries - 1)
+                    {
+                        return;
+                    }
+                    Thread.Sleep(retryDelayMs);
+                }
+            }
+        }
 
         [Reactive]
         public string SelectedSource { get; set; }
