@@ -11,6 +11,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Windows.Forms;
 using System.Windows.Forms.Integration;
 using System.Windows.Threading;
@@ -560,6 +561,33 @@ namespace Shadowsocks.View
 
         public void CloseHotkeysWindow() => hotkeysWindow.Close();
 
+        /// <summary>
+        /// Safe clipboard text getter with retry to prevent crash when clipboard is locked.
+        /// </summary>
+        private static string GetClipboardTextSafe(TextDataFormat format = TextDataFormat.Text)
+        {
+            const int maxRetries = 5;
+            const int retryDelayMs = 50;
+            const uint clipbrdECantOpen = 0x800401D0;
+
+            for (int i = 0; i < maxRetries; i++)
+            {
+                try
+                {
+                    return Clipboard.GetText(format);
+                }
+                catch (COMException ex) when ((uint)ex.ErrorCode == clipbrdECantOpen)
+                {
+                    if (i == maxRetries - 1)
+                    {
+                        return string.Empty;
+                    }
+                    Thread.Sleep(retryDelayMs);
+                }
+            }
+            return string.Empty;
+        }
+
         private void ShareOverLANItem_Click(object sender, EventArgs e)
         {
             ShareOverLANItem.Checked = !ShareOverLANItem.Checked;
@@ -795,7 +823,8 @@ namespace Shadowsocks.View
 
         private void ImportURLItem_Click(object sender, EventArgs e)
         {
-            if (controller.AskAddServerBySSURL(Clipboard.GetText(TextDataFormat.Text)))
+            string clipboardText = GetClipboardTextSafe(TextDataFormat.Text);
+            if (controller.AskAddServerBySSURL(clipboardText))
             {
                 ShowConfigForm();
             }

@@ -7,6 +7,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reactive;
+using System.Threading;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
@@ -26,7 +27,7 @@ namespace Shadowsocks.ViewModels
             this.WhenAnyValue(x => x.SelectedServer)
                 .Subscribe(_ => UpdateUrlAndImage());
 
-            CopyLink = ReactiveCommand.Create(() => Clipboard.SetText(SelectedServerUrl));
+            CopyLink = ReactiveCommand.Create(() => SetClipboardTextSafe(SelectedServerUrl));
         }
 
         private readonly Configuration _config;
@@ -44,6 +45,33 @@ namespace Shadowsocks.ViewModels
 
         [Reactive]
         public BitmapImage SelectedServerUrlImage { get; private set; }
+
+        /// <summary>
+        /// Safe clipboard text setter with retry to prevent crash when clipboard is locked.
+        /// </summary>
+        private static void SetClipboardTextSafe(string text)
+        {
+            const int maxRetries = 5;
+            const int retryDelayMs = 50;
+            const uint clipbrdECantOpen = 0x800401D0;
+
+            for (int i = 0; i < maxRetries; i++)
+            {
+                try
+                {
+                    Clipboard.SetText(text);
+                    return;
+                }
+                catch (COMException ex) when ((uint)ex.ErrorCode == clipbrdECantOpen)
+                {
+                    if (i == maxRetries - 1)
+                    {
+                        return;
+                    }
+                    Thread.Sleep(retryDelayMs);
+                }
+            }
+        }
 
         /// <summary>
         /// Called when SelectedServer changed
