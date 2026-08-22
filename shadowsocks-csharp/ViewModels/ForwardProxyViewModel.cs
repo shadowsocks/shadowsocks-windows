@@ -46,8 +46,8 @@ namespace Shadowsocks.ViewModels
                 port => $"{port} is out of range (0, 65535].");
             TimeoutRule = this.ValidationRule(
                 viewModel => viewModel.Timeout,
-                timeout => timeout > 0 && timeout <= 10,
-                timeout => $"{timeout} is out of range (0, 10].");
+                timeout => timeout > 0 && timeout <= ForwardProxyConfig.MaxProxyTimeoutSec,
+                timeout => $"{timeout} is out of range (0, {ForwardProxyConfig.MaxProxyTimeoutSec}].");
 
             var authValid = this
                 .WhenAnyValue(x => x.Username, x => x.Password, (username, password) => new { Username = username, Password = password })

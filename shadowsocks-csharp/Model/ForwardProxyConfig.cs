@@ -8,8 +8,8 @@ namespace Shadowsocks.Model
         public const int PROXY_SOCKS5 = 0;
         public const int PROXY_HTTP = 1;
 
-        public const int MaxProxyTimeoutSec = 10;
-        private const int DefaultProxyTimeoutSec = 3;
+        public const int MaxProxyTimeoutSec = 60;
+        private const int DefaultProxyTimeoutSec = 10;
 
         public bool useProxy;
         public int proxyType;
@@ -37,6 +37,14 @@ namespace Shadowsocks.Model
             if (proxyType < PROXY_SOCKS5 || proxyType > PROXY_HTTP)
             {
                 proxyType = PROXY_SOCKS5;
+            }
+            if (proxyTimeout <= 0)
+            {
+                proxyTimeout = DefaultProxyTimeoutSec;
+            }
+            else if (proxyTimeout > MaxProxyTimeoutSec)
+            {
+                proxyTimeout = MaxProxyTimeoutSec;
             }
         }
     }
