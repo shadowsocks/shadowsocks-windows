@@ -41,7 +41,7 @@ namespace Shadowsocks.Proxy
 
         private readonly WrappedSocket _remote = new WrappedSocket();
 
-        private const int Socks5PktMaxSize = 4 + 16 + 2;
+        private const int Socks5PktMaxSize = 4 + 1 + 255 + 2;
         private readonly byte[] _receiveBuffer = new byte[Socks5PktMaxSize];
 
         public EndPoint LocalEndPoint => _remote.LocalEndPoint;
@@ -271,6 +271,9 @@ namespace Shadowsocks.Proxy
                                 state.BytesToRead = 16 + 2;
                                 _remote.BeginReceive(_receiveBuffer, 0, 16 + 2, 0, Socks5ReplyReceiveCallback2, state);
                                 break;
+                            case 3:
+                                _remote.BeginReceive(_receiveBuffer, 0, 1, 0, Socks5ReplyDomainLengthReceiveCallback, state);
+                                break;
                             default:
                                 state.ex = new Exception(I18N.GetString("Proxy request failed"));
                                 state.Callback?.Invoke(new FakeAsyncResult(ar, state));
@@ -288,6 +291,29 @@ namespace Shadowsocks.Proxy
                     state.ex = new Exception(I18N.GetString("Proxy request failed"));
                     state.Callback?.Invoke(new FakeAsyncResult(ar, state));
                 }
+            }
+            catch (Exception ex)
+            {
+                state.ex = ex;
+                state.Callback?.Invoke(new FakeAsyncResult(ar, state));
+            }
+        }
+
+        private void Socks5ReplyDomainLengthReceiveCallback(IAsyncResult ar)
+        {
+            var state = (Socks5State)ar.AsyncState;
+            try
+            {
+                var bytesRead = _remote.EndReceive(ar);
+                if (bytesRead < 1)
+                {
+                    state.ex = new Exception(I18N.GetString("Proxy request failed"));
+                    state.Callback?.Invoke(new FakeAsyncResult(ar, state));
+                    return;
+                }
+
+                state.BytesToRead = _receiveBuffer[0] + 2;
+                _remote.BeginReceive(_receiveBuffer, 0, state.BytesToRead, 0, Socks5ReplyReceiveCallback2, state);
             }
             catch (Exception ex)
             {
