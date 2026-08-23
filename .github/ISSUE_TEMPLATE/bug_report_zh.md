@@ -1,39 +1,46 @@
+﻿---
+name: Bug 报告（中文）
+about: 反馈可复现的 Shadowsocks Reborn 客户端问题
+title: ""
+labels: bug
+assignees: ""
 ---
-name: Bug报告 （中文）
-about: 反馈Bug
-title: ''
-labels: bug report
-assignees: ''
 
----
+<!-- 提交前请搜索现有 Issue，并删除密码、服务器地址、订阅 URL、PAC secret 和 token。 -->
 
-<!--
-- 影梭（Shadowsocks）是一个开源非盈利项目，不提供任何托管服务。如果你是从服务提供商购买的服务，请联系他们。
-- 如果你有非影梭Windows客户端相关的问题，请去 https://github.com/shadowsocks
-- 提问前请先阅读wiki https://github.com/shadowsocks/shadowsocks-windows/wiki/Troubleshooting.
-- 并在Issue Board中搜索 https://github.com/shadowsocks/shadowsocks-windows/issues?utf8=%E2%9C%93&q=is%3Aissue
-- 请按照以下格式描述你的问题，描述不清的问题将会被关闭。
--->
+## 问题
 
-### 简要描述问题
+请描述实际结果和预期结果。
 
-### 环境
+## 环境
 
-- Shadowsocks客户端版本：
-- 操作系统版本：
-- .NET版本：
+- Shadowsocks Reborn 版本/commit：
+- Windows 版本/build：
+- 安装方式：release ZIP / 源码构建
+- .NET 10 SDK 版本（仅源码构建）：
+- 流量模式：User / Admin
+- 系统代理模式：Disabled / PAC / Global
+- 启动位置：本地磁盘 / 只读目录 / 可移动磁盘
 
-### 操作步骤
+## 复现步骤
 
+1.
+2.
+3.
 
-### 期望的结果
+## Admin Mode
 
+<!-- 如果问题与 Admin Mode 无关，请删除本节。 -->
 
-### 实际结果
+- UAC 是否成功：是 / 否
+- Traffic 页面中的 WinDivert 状态：active / paused / inactive
+- 日志中是否有 `WinDivert capture confirmed`：是 / 否
+- 是否正在运行 Game Mode 列表中的应用：是 / 否
 
+## 日志
 
-### 配置文件和日志文件（请隐去敏感信息）
+请粘贴完整且已脱敏的 WARN/ERROR 和 stack trace。
 
-```
+```text
 在此粘贴日志
 ```

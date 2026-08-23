@@ -1,21 +1,20 @@
-## Please follow the guide below
+﻿## Summary
 
-- You will be asked some questions, please read them **carefully** and answer honestly
-- Put an `x` into all the boxes [ ] relevant to your *pull request* (like that [x])
-- Use *Preview* tab to see how your *pull request* will actually look like
+Describe what changed and why.
 
-- [ ] [Searched](https://github.com/shadowsocks/shadowsocks-windows/search?q=is%3Apr&type=Issues) for similar pull requests
-- [ ] Compiled the code with Visual Studio
-- [ ] Require translation update
-- [ ] Require document update (readme.md, wikipage, etc)
+## Validation
 
-### What is the purpose of your *pull request*?
-- [ ] Bug fix
-- [ ] Improvement
-- [ ] New feature
+- [ ] Built the solution with .NET 10 for x64.
+- [ ] Ran relevant tests.
+- [ ] Ran `packaging/Build-Release.ps1` when build/publish/runtime packaging changed.
+- [ ] Runtime-tested the changed path.
+- [ ] Tested PAC/Global persistence if system-proxy code changed.
+- [ ] Tested Admin Mode and automatic Game Mode if WinDivert/routing code changed.
+- [ ] Opened and runtime-tested affected WinUI pages/views.
+- [ ] Added/updated localization for user-visible strings.
+- [ ] Updated the relevant README/CHANGELOG/architecture/security/storage/UI/release-checklist Markdown when behavior, requirements or validator invariants changed.
+- [ ] Confirmed no passwords, server addresses, tokens or private configs are included.
 
----
+## Notes
 
-### Description of your *pull request* and other information
-
-Explanation of your *pull request* in arbitrary form goes here. Please make sure the description explains the purpose and effect of your *pull request* and is worded well enough to be understood. Provide as much context and examples as possible.
+Include exact commands, runtime scenarios, screenshots and known limitations when relevant.

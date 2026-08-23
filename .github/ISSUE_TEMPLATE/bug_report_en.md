@@ -1,39 +1,50 @@
----
+﻿---
 name: Bug report (English)
-about: Create a report to help us improve
-title: ''
-labels: ''
-assignees: ''
-
+about: Report a reproducible Shadowsocks Reborn problem
+title: ""
+labels: bug
+assignees: ""
 ---
 
-<!--
-- Shadowsocks is a non-profit open source project. If you bought the service from a provider, please contact them.
-- If you have questions rather than Shadowsocks Windows client, please go to https://github.com/shadowsocks
-- Please read Wiki carefully, especially https://github.com/shadowsocks/shadowsocks-windows/wiki/Troubleshooting
-- And search from Issue Board https://github.com/shadowsocks/shadowsocks-windows/issues?utf8=%E2%9C%93&q=is%3Aissue
-- Please include the following information. Questions lacking details will be closed.
--->
+<!-- Search existing issues first. Remove credentials, server addresses, subscription URLs, PAC secrets and tokens. -->
 
-### Describe the bug
+## Problem
 
-### Environment
+Describe the problem and what you expected to happen.
 
-- Shadowsocks client version:
-- OS version:
-- .NET version:
+## Environment
 
-### Steps you have tried
+- Shadowsocks Reborn version/commit:
+- Windows version/build:
+- Installation: release ZIP / source build
+- .NET 10 SDK version (source builds only):
+- Traffic mode: User / Admin
+- System proxy mode: Disabled / PAC / Global
+- Launch location: local disk / read-only folder / removable drive
 
+## Steps to reproduce
 
-### What did you expect to see?
+1.
+2.
+3.
 
+## Admin Mode details
 
-### What did you see instead?
+<!-- Delete this section when the problem is unrelated to Admin Mode. -->
 
+- Did UAC succeed: yes / no
+- WinDivert status on the Traffic page: active / paused / inactive
+- Does the log contain `WinDivert capture confirmed`: yes / no
+- Was a Game Mode application running: yes / no
 
-### Config and error log in detail (with all sensitive info masked)
+## Logs
 
+Paste the complete relevant WARN/ERROR and stack trace.
+
+```text
+PASTE SANITIZED LOG HERE
 ```
-PASTE LOG HERE
-```
+
+## Additional context
+
+Add screenshots or minimal configuration fragments when useful. Remove private data first.
