@@ -168,3 +168,7 @@ Sysproxy ()            https://github.com/Noisyfox/sysproxy
 [GPLv3]:        https://github.com/shadowsocks/shadowsocks-windows/blob/master/LICENSE.txt
 [Working with non SIP003 standard Plugin]: https://github.com/shadowsocks/shadowsocks-windows/wiki/Working-with-non-SIP003-standard-Plugin
 [Experimental Features]: https://github.com/shadowsocks/shadowsocks-windows/wiki/Experimental
+
+## Related MCP server
+
+- [RDAP Domain WHOIS Security MCP](https://mcpstamp.com/free-servers/rdap-domain-whois-security-mcp/) lets AI agents query domain registration details, ASN ownership, and IP WHOIS records without an API key.
